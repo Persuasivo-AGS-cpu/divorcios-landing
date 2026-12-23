@@ -1769,3 +1769,16 @@ form button[type="submit"]:disabled { opacity: 0.7; cursor: wait; }
         -webkit-backdrop-filter: none;
     }
 }
+
+/* Fotos en móvil: apiladas sobre el texto. Los !important vencen estilos en línea del HTML. */
+@media (max-width: 899px) {
+    .loss-aversion-grid { grid-template-columns: 1fr !important; min-height: 0 !important; }
+    .loss-aversion-image-wrapper { height: 280px !important; order: -1; }
+    .loss-aversion-image-wrapper img { object-position: 50% 30%; }
+    .loss-aversion-image-wrapper div { background: linear-gradient(to top, #1F2937 0%, transparent 40%) !important; }
+    .loss-aversion-content-wrapper { padding: 2rem 1.5rem 4rem !important; margin: 0 auto !important; }
+
+    .bento-hero > img { position: static !important; height: 220px !important; display: block; }
+    .bento-hero > img + div { display: none; }
+    .bento-hero > div:last-child { height: auto !important; padding: 1.5rem 2rem 2rem !important; }
+}
