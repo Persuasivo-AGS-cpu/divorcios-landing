@@ -734,6 +734,40 @@ a { text-decoration: none; color: inherit; }
     display: none !important;
 }
 
+/* Resultado del test */
+.test-result { width: 100%; }
+.test-result h3:focus, .form-success:focus, .smart-form-success:focus { outline: none; }
+.result-title { font-size: 1.8rem; color: var(--color-primary); margin-bottom: 1.5rem; }
+.test-result h4 { color: var(--color-primary); font-size: 1.1rem; margin-bottom: 0.5rem; }
+.test-result p, .test-result li { color: #374151; line-height: 1.6; }
+.test-result ul { list-style: disc; padding-left: 1.25rem; }
+.test-result li { margin-bottom: 0.4rem; }
+.result-route p:last-child { margin-bottom: 0; }
+.result-route { background: var(--color-bg); border-radius: var(--radius-sm); padding: 1.5rem; }
+.result-route h4 { font-family: var(--font-heading); font-size: 1.4rem; }
+.test-result .result-label { font-size: 0.875rem; font-weight: 600; color: #4B5563; margin-bottom: 0.25rem; }
+.result-urgent { background: #FEF2F2; color: #7F1D1D; border-radius: var(--radius-sm); padding: 1rem 1.25rem; margin-bottom: 1rem; line-height: 1.6; }
+.result-urgent a { color: inherit; font-weight: 700; text-decoration: underline; }
+.result-columns { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin: 1.75rem 0; }
+.test-result .result-note { font-size: 0.875rem; color: #6B7280; margin-top: 1rem; }
+.result-note a { color: var(--color-primary); text-decoration: underline; }
+.result-actions { margin-top: 1.75rem; }
+.result-actions .btn { display: block; width: 100%; }
+.result-form { margin-top: 2rem; padding-top: 2rem; border-top: 1px solid #E5E7EB; }
+.result-form > p { margin-bottom: 1.25rem; }
+
+/* Estados de formulario */
+.form-error { background: #FEF2F2; color: #991B1B; border-radius: 8px; padding: 0.85rem 1rem; margin-bottom: 1rem; font-size: 0.95rem; line-height: 1.5; }
+.form-error a { color: inherit; font-weight: 600; text-decoration: underline; }
+.floating-input[aria-invalid="true"] { border-color: #B91C1C; }
+.test-result .form-success { background: #ECFDF5; color: #065F46; border-radius: 8px; padding: 1rem 1.25rem; margin-top: 1.5rem; }
+form button[type="submit"]:disabled { opacity: 0.7; cursor: wait; }
+
+@media (max-width: 600px) {
+    #test-ui-container { padding: 2rem 1.25rem !important; }
+    .result-columns { grid-template-columns: 1fr; gap: 1.25rem; }
+}
+
 /* Timeline Horizontal Redesign */
 .timeline-horizontal {
     display: flex;
