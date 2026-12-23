@@ -71,9 +71,12 @@ const SEND_TIMEOUT_MS = 15000;
 
 // Initialize
 document.addEventListener("DOMContentLoaded", () => {
-    initTest();
-    initTestConsent();
-    initLeadForms();
+    // Las páginas de temas comparten este archivo, pero no tienen test ni formulario
+    if (document.getElementById('interactive-test')) {
+        initTest();
+        initTestConsent();
+        initLeadForms();
+    }
     initWhatsAppTracking();
     initQuickExit();
     initAccordion();

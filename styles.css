@@ -1141,8 +1141,8 @@ form button[type="submit"]:disabled { opacity: 0.7; cursor: wait; }
 
 .footer-grid {
     display: grid;
-    grid-template-columns: 2fr 1fr 1fr;
-    gap: 4rem;
+    grid-template-columns: 2fr 1fr 1fr 1.2fr;
+    gap: 2.5rem;
     margin-bottom: 4rem;
 }
 
@@ -1644,3 +1644,27 @@ form button[type="submit"]:disabled { opacity: 0.7; cursor: wait; }
 @media (max-width: 400px) {
     #inicio .headline { font-size: 2.1rem !important; }
 }
+
+/* Páginas de temas */
+.topic-hero { padding: 4rem 0 3rem; background: var(--color-bg); }
+.topic-hero .container, .topic-body .container { max-width: 800px; }
+.breadcrumb { font-size: 0.95rem; color: #4B5563; margin-bottom: 1.25rem; }
+.breadcrumb a, .topic-body article a:not(.btn) { color: var(--color-primary); text-decoration: underline; }
+.topic-hero h1 { font-size: clamp(2.1rem, 4.5vw, 3.1rem); line-height: 1.15; }
+.topic-lead { font-size: 1.2rem; line-height: 1.65; color: #374151; }
+.topic-actions { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 1.75rem; }
+.topic-body { padding: 1rem 0 4rem; background: var(--color-bg-alt); }
+.topic-body h2 { font-size: clamp(1.5rem, 3vw, 2rem); margin: 3rem 0 1rem; }
+.topic-body p, .topic-body li { font-size: 1.0625rem; line-height: 1.75; color: #374151; }
+.topic-body ul, .topic-body ol { padding-left: 1.4rem; margin-bottom: 1.25rem; }
+.topic-body li { margin-bottom: 0.5rem; }
+.topic-body details { border-bottom: 1px solid #E5E7EB; }
+.topic-body summary { padding: 1.1rem 0; font-weight: 600; color: var(--color-primary); cursor: pointer; }
+.topic-body details p { padding-bottom: 0.5rem; }
+.topic-cta { margin-top: 3rem; padding: 2rem; border-radius: var(--radius-md); background: #1F2937; }
+.topic-cta h2 { margin-top: 0; color: #fff; }
+.topic-body .topic-cta p { color: #E5E7EB; }
+.topic-meta { margin-top: 2.5rem; }
+.topic-body .topic-meta { font-size: 0.95rem; color: #4B5563; }
+.card-link { display: inline-block; margin: 1rem 1.25rem 0 0; font-weight: 600; color: var(--color-primary); text-decoration: underline; }
+@media (max-width: 899px) { .topic-hero { padding: 1.75rem 0 2rem; } }
