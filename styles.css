@@ -756,6 +756,22 @@ a { text-decoration: none; color: inherit; }
 .result-form { margin-top: 2rem; padding-top: 2rem; border-top: 1px solid #E5E7EB; }
 .result-form > p { margin-bottom: 1.25rem; }
 
+/* Consentimiento */
+.test-consent h3 { font-size: 1.5rem; color: var(--color-primary); margin-bottom: 1rem; }
+.test-consent h3:focus { outline: none; }
+.test-consent p { color: #374151; line-height: 1.6; margin-bottom: 1rem; }
+.consent-check { display: flex; gap: 0.75rem; align-items: flex-start; margin: 1.25rem 0; color: #374151; font-size: 0.95rem; line-height: 1.5; cursor: pointer; }
+.consent-check input { flex: none; width: 22px; height: 22px; margin: 0; accent-color: var(--color-primary); }
+.consent-check input[aria-invalid="true"] { outline: 2px solid #B91C1C; outline-offset: 2px; }
+.consent-check a { color: var(--color-primary); text-decoration: underline; }
+
+/* Salida rápida */
+.quick-exit { position: fixed; left: 1rem; bottom: 1rem; z-index: 1000; min-height: 44px; padding: 0 1.1rem; border: 1px solid #fff; border-radius: var(--radius-full); background: var(--color-primary); color: #fff; font: 600 0.9rem var(--font-body); cursor: pointer; box-shadow: var(--shadow-md); }
+.quick-exit:hover { background: #12263f; }
+.quick-exit:focus-visible { outline: 3px solid var(--color-cta); outline-offset: 2px; }
+
+.review-initial { width: 50px; height: 50px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: var(--color-primary); color: #fff; font-weight: 600; }
+
 /* Estados de formulario */
 .form-error { background: #FEF2F2; color: #991B1B; border-radius: 8px; padding: 0.85rem 1rem; margin-bottom: 1rem; font-size: 0.95rem; line-height: 1.5; }
 .form-error a { color: inherit; font-weight: 600; text-decoration: underline; }

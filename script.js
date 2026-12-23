@@ -60,6 +60,10 @@ const questions = [
 let currentQuestionIndex = 0;
 let userAnswers = [];
 let currentFolio = "";
+let testConsent = "";
+
+// Cambiar junto con la fecha del aviso de privacidad
+const PRIVACY_NOTICE_VERSION = "diciembre de 2026";
 
 const WHATSAPP_NUMBER = "528119175769";
 const LEAD_ENDPOINT = "https://formsubmit.co/ajax/rmorga@monterreyjuridico.com";
@@ -68,8 +72,10 @@ const SEND_TIMEOUT_MS = 15000;
 // Initialize
 document.addEventListener("DOMContentLoaded", () => {
     initTest();
+    initTestConsent();
     initLeadForms();
     initWhatsAppTracking();
+    initQuickExit();
     initAccordion();
     initScrollReveal();
     initWhatsAppTooltip();
@@ -114,6 +120,7 @@ function initTest() {
     userAnswers = [];
     currentFolio = "";
     resetTestContactForm();
+    resetTestConsent();
     
     // Generate HTML for all questions
     questions.forEach((q, index) => {
@@ -141,6 +148,40 @@ function initTest() {
     });
     
     updateProgressBar();
+    document.getElementById("question-counter").innerText = "Test confidencial";
+}
+
+function resetTestConsent() {
+    const form = document.getElementById("test-consent");
+    testConsent = "";
+    form.reset();
+    clearFormError(form);
+    form.classList.remove("hidden");
+    document.getElementById("test-questions").classList.add("hidden");
+}
+
+function initTestConsent() {
+    const form = document.getElementById("test-consent");
+    const check = document.getElementById("test-consent-check");
+    form.addEventListener("submit", event => {
+        event.preventDefault();
+        clearFormError(form);
+        if (!check.checked) {
+            showFormError(form, "Marca la casilla para empezar el test.", { field: check });
+            return;
+        }
+        testConsent = consentRecord();
+        form.classList.add("hidden");
+        document.getElementById("test-questions").classList.remove("hidden");
+        updateProgressBar();
+        document.querySelector("#q-0 .option-btn").focus({ preventScroll: true });
+        document.getElementById("interactive-test").scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+}
+
+// Constancia que acompaña cada envío
+function consentRecord() {
+    return `Aceptó el Aviso de privacidad (${PRIVACY_NOTICE_VERSION}) el ${new Date().toISOString()}`;
 }
 
 function updateProgressBar() {
@@ -349,6 +390,7 @@ function showResults() {
     sendToOffice({
         _subject: `Test terminado, sin datos de contacto - ${reference}`,
         "Folio del Cliente": reference,
+        Consentimiento: testConsent,
         "Respuestas del Test": formatAnswers(),
         ...ANSWER_GUIDE
     }).catch(err => console.error("No se pudo enviar el test:", err));
@@ -438,6 +480,16 @@ function initWhatsAppTooltip() {
 
 // ---- Envío de contactos y medición ----
 
+// Oculta la página de inmediato y la reemplaza en el historial de la pestaña.
+// No borra el historial del navegador.
+function initQuickExit() {
+    document.getElementById('quick-exit').addEventListener('click', () => {
+        document.documentElement.style.display = 'none';
+        document.title = 'Google';
+        window.location.replace('https://www.google.com/');
+    });
+}
+
 // Nunca enviar a Meta las respuestas del test ni datos personales
 function trackEvent(method, name) {
     if (typeof fbq === 'function') fbq(method, name);
@@ -508,7 +560,7 @@ function clearFormError(form) {
     form.querySelectorAll('[aria-invalid]').forEach(el => el.removeAttribute('aria-invalid'));
 }
 
-async function submitLead(form, { nameInput, phoneInput, validate, buildPayload, onSuccess }) {
+async function submitLead(form, { nameInput, phoneInput, consentInput, validate, buildPayload, onSuccess }) {
     clearFormError(form);
 
     const name = nameInput.value.trim();
@@ -520,13 +572,17 @@ async function submitLead(form, { nameInput, phoneInput, validate, buildPayload,
     const problem = validate && validate();
     if (problem) return showFormError(form, problem.message, { field: problem.field });
 
+    if (!consentInput.checked) {
+        return showFormError(form, "Marca la casilla para que podamos contactarte.", { field: consentInput });
+    }
+
     const button = form.querySelector('button[type="submit"]');
     const originalContent = button.innerHTML;
     button.disabled = true;
     button.textContent = "Enviando...";
 
     try {
-        await sendToOffice(buildPayload(name, phone));
+        await sendToOffice({ ...buildPayload(name, phone), Consentimiento: consentRecord() });
     } catch (error) {
         console.error("Error al enviar el formulario:", error);
         showFormError(form, "No pudimos confirmar tu envío. Tus datos siguen aquí: intenta de nuevo o", { offerWhatsApp: true });
@@ -548,6 +604,7 @@ function initLeadForms() {
         submitLead(contactForm, {
             nameInput: document.getElementById('form-name'),
             phoneInput: document.getElementById('form-phone'),
+            consentInput: document.getElementById('form-consent'),
             validate: () => intent.value ? null : {
                 message: "Elige en qué etapa te encuentras.",
                 field: contactForm.querySelector('.custom-select-trigger')
@@ -574,6 +631,7 @@ function initLeadForms() {
         submitLead(testForm, {
             nameInput: document.getElementById('test-name'),
             phoneInput: document.getElementById('test-phone'),
+            consentInput: document.getElementById('test-contact-consent'),
             buildPayload: (name, phone) => ({
                 _subject: `Nuevo Lead del test - ${folio}-${getProfileCode()}`,
                 Nombre: name,
