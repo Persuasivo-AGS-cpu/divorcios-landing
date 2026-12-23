@@ -11,6 +11,8 @@
       t.src=v;s=b.getElementsByTagName(e)[0];
       s.parentNode.insertBefore(t,s)}(window, document,'script',
       'https://connect.facebook.net/en_US/fbevents.js');
+      // Sin detección automática: evita enviar a Meta los botones del test (respuestas sensibles)
+      fbq('set', 'autoConfig', false, '27234514289520570');
       fbq('init', '27234514289520570');
       fbq('track', 'PageView');
     </script>
