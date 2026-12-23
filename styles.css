@@ -917,26 +917,6 @@ form button[type="submit"]:disabled { opacity: 0.7; cursor: wait; }
     }
 }
 
-.cta-trust-list {
-    list-style: none;
-    padding: 0;
-    margin: 2rem 0;
-}
-
-.cta-trust-list li {
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-    margin-bottom: 1.25rem;
-    color: #4B5563;
-    font-size: 1.1rem;
-}
-
-.cta-trust-list svg {
-    color: var(--color-cta);
-    flex-shrink: 0;
-}
-
 .smart-form-card {
     background: #ffffff;
     border-radius: var(--radius-md);
@@ -1445,8 +1425,8 @@ form button[type="submit"]:disabled { opacity: 0.7; cursor: wait; }
     }
 
     .hero-media-wrapper {
-        order: 3;
-        margin: 1.5rem 0 3.5rem 0; /* Space for the floating badge */
+        order: 5;
+        margin: 0.5rem 0 3.5rem 0; /* Space for the floating badge */
         width: 100%;
     }
 
@@ -1459,12 +1439,13 @@ form button[type="submit"]:disabled { opacity: 0.7; cursor: wait; }
     }
     
     .subheadline {
-        order: 4;
+        order: 3;
         margin-top: 0 !important;
     }
 
     .hero-actions {
-        order: 5;
+        order: 4;
+        width: 100%;
     }
     
     .hero-video {
@@ -1535,174 +1516,6 @@ form button[type="submit"]:disabled { opacity: 0.7; cursor: wait; }
 
 .step-card:hover { transform: translateY(-5px); }
 
-/* Empathy Grid Layout */
-.empathy-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 4rem;
-    align-items: center;
-}
-
-@media (max-width: 900px) {
-    .empathy-grid {
-        grid-template-columns: 1fr;
-        gap: 3rem;
-        text-align: center;
-    }
-    .empathy-image-wrapper {
-        order: -1;
-    }
-    .empathy-content {
-        align-items: center;
-    }
-}
-
-/* Loss Aversion Visual Metaphor Layout */
-.loss-aversion-section {
-    position: relative;
-    overflow: hidden;
-    min-height: auto;
-}
-
-.loss-aversion-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    align-items: stretch;
-    min-height: 600px;
-}
-
-.loss-aversion-content-wrapper {
-    padding: 6rem 4rem;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    z-index: 2;
-    position: relative;
-    max-width: 800px;
-    margin-left: auto;
-}
-
-.loss-aversion-image-wrapper {
-    position: relative;
-    width: 100%;
-    height: 100%;
-    min-height: 400px;
-}
-
-@media (max-width: 1024px) {
-    .loss-aversion-content-wrapper {
-        padding: 4rem 2rem;
-    }
-}
-
-@media (max-width: 900px) {
-    .loss-aversion-grid {
-        grid-template-columns: 1fr;
-        min-height: auto;
-    }
-    .loss-aversion-image-wrapper {
-        order: -1;
-    }
-    .loss-aversion-content-wrapper {
-        padding: 4rem 1.5rem;
-        margin-left: 0;
-        align-items: center;
-        text-align: center;
-    }
-    .loss-aversion-content-wrapper .section-title {
-        text-align: center !important;
-    }
-    .loss-aversion-content-wrapper > div {
-        text-align: center !important;
-        margin-left: auto;
-        margin-right: auto;
-    }
-    .loss-aversion-image-wrapper div {
-        background: linear-gradient(to bottom, transparent 60%, #1F2937 100%) !important;
-    }
-}
-
-/* ==========================================================================
-   DOSSIER DE AUTORIDAD (3D FLIP CARD)
-   ========================================================================== */
-.flip-card-container {
-    background-color: transparent;
-    width: 100%;
-    max-width: 420px;
-    height: 140px; 
-    perspective: 1000px;
-    cursor: pointer;
-    margin-top: 3rem;
-}
-
-.flip-card-inner {
-    position: relative;
-    width: 100%;
-    height: 100%;
-    text-align: left;
-    transition: transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-    transform-style: preserve-3d;
-    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
-    border-radius: 16px;
-}
-
-/* Trigger flip on hover (desktop) or class toggle (mobile) */
-.flip-card-container:hover .flip-card-inner, 
-.flip-card-container.is-flipped .flip-card-inner {
-    transform: rotateY(180deg);
-}
-
-.flip-card-front, .flip-card-back {
-    position: absolute;
-    width: 100%;
-    height: 100%;
-    -webkit-backface-visibility: hidden;
-    backface-visibility: hidden;
-    border-radius: 16px;
-}
-
-.flip-card-front {
-    background-color: rgba(255, 255, 255, 0.95);
-    backdrop-filter: blur(10px);
-}
-
-.flip-card-back {
-    background: linear-gradient(135deg, #1B365D 0%, #0F172A 100%);
-    color: white;
-    transform: rotateY(180deg);
-    border: 1px solid rgba(212, 160, 23, 0.3);
-    box-shadow: inset 0 0 20px rgba(0,0,0,0.5);
-}
-
-/* Pulse Animation for Avatar to attract clicks */
-.interactive-lawyer-avatar-wrapper {
-    position: relative;
-    width: 75px;
-    height: 75px;
-    flex-shrink: 0;
-}
-
-.interactive-lawyer-avatar {
-    width: 100%;
-    height: 100%;
-    border-radius: 50%;
-    object-fit: cover;
-    border: 3px solid white;
-    box-shadow: 0 4px 10px rgba(0,0,0,0.08);
-    position: relative;
-    z-index: 2;
-}
-
-@media (max-width: 480px) {
-    .flip-card-container {
-        height: 150px; /* Slight extra height for mobile text wrap */
-    }
-    .interactive-lawyer-avatar-wrapper {
-        width: 65px;
-        height: 65px;
-    }
-}
-
 /* Animations for Test Results Handoff */
 @keyframes spin {
     0% { transform: rotate(0deg); }
@@ -1772,13 +1585,64 @@ form button[type="submit"]:disabled { opacity: 0.7; cursor: wait; }
 
 /* Fotos en móvil: apiladas sobre el texto. Los !important vencen estilos en línea del HTML. */
 @media (max-width: 899px) {
-    .loss-aversion-grid { grid-template-columns: 1fr !important; min-height: 0 !important; }
-    .loss-aversion-image-wrapper { height: 280px !important; order: -1; }
-    .loss-aversion-image-wrapper img { object-position: 50% 30%; }
-    .loss-aversion-image-wrapper div { background: linear-gradient(to top, #1F2937 0%, transparent 40%) !important; }
-    .loss-aversion-content-wrapper { padding: 2rem 1.5rem 4rem !important; margin: 0 auto !important; }
-
     .bento-hero > img { position: static !important; height: 220px !important; display: block; }
     .bento-hero > img + div { display: none; }
     .bento-hero > div:last-child { height: auto !important; padding: 1.5rem 2rem 2rem !important; }
+}
+
+/* Cuándo asesorarse */
+.decide-section { padding: 0; background: #1F2937; }
+.decide-grid { display: grid; grid-template-columns: 1fr 1fr; }
+.decide-grid > img { width: 100%; height: 100%; min-height: 560px; object-fit: cover; object-position: 50% 30%; display: block; }
+.decide-content { padding: 5rem 4rem; max-width: 680px; align-self: center; color: #E5E7EB; }
+.decide-content h2, .decide-content h3 { color: #fff; }
+.decide-content h2 { font-size: clamp(1.9rem, 3.4vw, 2.75rem); }
+.decide-content h3 { font-size: 1.25rem; margin-top: 2rem; }
+.decide-content p { font-size: 1.125rem; line-height: 1.7; }
+.decide-content ul, .lawyer-grid ul { list-style: none; padding: 0; margin: 0 0 2rem; }
+.decide-content li, .lawyer-grid li { position: relative; padding-left: 1.75rem; margin-bottom: 0.65rem; line-height: 1.6; }
+.decide-content li::before, .lawyer-grid li::before { content: '✓'; position: absolute; left: 0; font-weight: 700; color: var(--color-cta); }
+
+/* Abogado */
+.lawyer-section { background: var(--color-bg-alt); }
+.lawyer-grid { display: grid; grid-template-columns: minmax(0, 380px) 1fr; gap: 4rem; align-items: center; max-width: 1000px; }
+.lawyer-grid > img { width: 100%; height: auto; border-radius: var(--radius-md); }
+.lawyer-grid h2 { margin-bottom: 0.25rem; }
+.lawyer-role { color: #4B5563; font-weight: 600; margin-bottom: 1.5rem; }
+.lawyer-grid blockquote { margin: 0 0 1.5rem; font-family: var(--font-heading); font-size: 1.3rem; line-height: 1.5; color: var(--color-primary); }
+.lawyer-grid li { color: #374151; }
+.lawyer-grid li::before { color: var(--color-cta-text); }
+
+.process-note { max-width: 640px; margin: 3rem auto 0; text-align: center; color: #4B5563; line-height: 1.6; }
+.contact-alt { display: flex; flex-wrap: wrap; gap: 1rem; }
+
+@media (max-width: 899px) {
+    .test-section { padding: 4rem 0 !important; }
+    .decide-section { padding: 0; }
+    .decide-grid, .lawyer-grid { grid-template-columns: 1fr; }
+    .decide-grid > img { min-height: 0; height: 280px; }
+    .decide-content { padding: 2.5rem 1.25rem 3.5rem; }
+    .lawyer-grid { gap: 1.75rem; }
+    .lawyer-grid > img { max-width: 260px; }
+
+    /* Proceso compacto: icono a la izquierda */
+    #proceso .premium-glass-box { padding: 2.5rem 1.25rem !important; }
+    .timeline-horizontal { margin-top: 0; }
+    .timeline-horizontal::before { left: 28px; }
+    .timeline-step-hz { flex-direction: row; align-items: flex-start; text-align: left; gap: 1rem; margin-bottom: 1.5rem; }
+    .step-icon-hz { flex: none; width: 56px; height: 56px; margin: 0; }
+    .step-content-hz { padding-top: 0.25rem; text-align: left; }
+    .timeline-step-hz .step-content-hz p { margin-bottom: 0; }
+    .process-note { margin-top: 2rem; text-align: left; }
+}
+
+/* Portada en móvil: los dos botones visibles sin quedar bajo los botones flotantes */
+@media (max-width: 899px) {
+    #inicio { padding-top: 1.5rem; }
+    #inicio .eyebrow { margin-bottom: 0.75rem !important; }
+    #inicio .subheadline { margin-bottom: 1.25rem !important; }
+    #inicio .btn-group { margin-top: 0; gap: 0.75rem !important; }
+}
+@media (max-width: 400px) {
+    #inicio .headline { font-size: 2.1rem !important; }
 }
